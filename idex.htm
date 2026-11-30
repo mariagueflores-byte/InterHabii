@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterHabi - Intercambio de Habilidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="encabezado">
+    <div class="marca">
+        <img src="logo.png.jpeg" 
+        id="logoprincipal"
+        alt="logo InterHabi">
+        <div>
+            <h1>InterHabi</h1>
+            <p>Conecta, aprende y comparte</p>
+        </div>
+    </div>
+    <div class="frase">
+        🎓 Juntos aprendemos más
+    </div>
+</header>
+
+<nav class="menu">
+    <button onclick="mostrar('inicio')">⌂ Inicio</button>
+    <button onclick="mostrar('perfil')">♟ Mi perfil</button>
+    <button onclick="mostrar('buscar')">⌕ Buscar personas</button>
+    <button onclick="mostrar('conexiones')">♧ Conexiones</button>
+</nav>
+
+<main>
+
+<!-- PORTADA -->
+<section id="inicio" class="pantalla activa">
+    <div class="portada">
+        <div class="bienvenida">
+            <h2>¡Bienvenido!</h2>
+            <p>Comparte tus conocimientos y aprende nuevas habilidades.</p>
+
+            <div class="idea">
+                <span>💡</span>
+                <div>
+                    <h3>¿Qué puedes hacer?</h3>
+                    <p>Encuentra personas para intercambiar conocimientos.</p>
+                </div>
+            </div>
+
+            <button class="azul" onclick="mostrar('login')">
+                Iniciar sesión
+            </button>
+
+            <button class="verde" onclick="mostrar('registro')">
+                Crear cuenta
+            </button>
+        </div>
+
+        <div class="ilustracion">
+            <div class="planeta"></div>
+            <span>📖</span>
+            <span>💻</span>
+            <span>🎓</span>
+            <span>🌿</span>
+        </div>
+    </div>
+</section>
+
+<!-- PANTALLA 1: INICIAR SESIÓN -->
+<section id="login" class="pantalla">
+    <div class="tarjeta formulario">
+        <div class="logo-grande">
+            <img src="logo.png.jpeg" 
+            alt="Logo"
+            class="logo-login">
+            <h2>InterHabi</h2>
+        </div>
+
+        <h2>♟ Iniciar sesión</h2>
+        <p>Accede a tu cuenta</p>
+
+        <form id="formLogin">
+            <input type="email" id="correoLogin"
+                   placeholder="Correo electrónico" required>
+
+            <input type="password" id="passwordLogin"
+                   placeholder="Contraseña" required>
+
+            <button type="submit" class="azul ancho">
+                Ingresar
+            </button>
+        </form>
+
+        <p>¿No tienes cuenta?
+            <button class="enlace" onclick="mostrar('registro')">
+                Regístrate
+            </button>
+        </p>
+
+        <button class="enlace" onclick="mostrar('inicio')">
+            Volver al inicio
+        </button>
+    </div>
+</section>
+
+<!-- PANTALLA 2: REGISTRO -->
+<section id="registro" class="pantalla">
+    <div class="tarjeta formulario">
+        <div class="logo-pequeno">
+            <img src="logo.png.jpeg" alt="Logo">
+            <h2>InterHabi</h2>
+        </div>
+
+        <h2>♟ Registrarse</h2>
+        <p>Crea tu cuenta y comparte tus habilidades.</p>
+
+        <form id="formRegistro">
+
+            <input type="text" id="nombre"
+                   placeholder="Nombre completo" required>
+
+            <label>Fecha de nacimiento</label>
+
+            <div class="fechas">
+                <select id="dia" required>
+                    <option value="">Día</option>
+                </select>
+
+                <select id="mes" required>
+                    <option value="">Mes</option>
+                </select>
+
+                <select id="anio" required>
+                    <option value="">Año</option>
+                </select>
+            </div>
+
+            <p id="edad">Edad: se calcula automáticamente</p>
+
+            <input type="text" id="ciudad"
+                   placeholder="Ciudad" required>
+
+            <input type="text" id="pais"
+                   placeholder="País" value="México" required>
+
+            <input type="email" id="correo"
+                   placeholder="Correo electrónico" required>
+
+            <input type="password" id="password"
+                   placeholder="Contraseña (mínimo 6 caracteres)"
+                   minlength="6" required>
+
+            <input type="text" id="ensenar"
+                   placeholder="Habilidad que puedes enseñar" required>
+
+            <input type="text" id="aprender"
+                   placeholder="Habilidad que quieres aprender" required>
+
+            <button type="submit" class="verde ancho">
+                Crear cuenta
+            </button>
+        </form>
+
+        <p>¿Ya tienes cuenta?
+            <button class="enlace" onclick="mostrar('login')">
+                Inicia sesión
+            </button>
+        </p>
+    </div>
+</section>
+
+<!-- PANTALLA 3: PERFIL -->
+
+<!-- PANTALLA 3: PERFIL -->
+<section id="perfil" class="pantalla">
+
+    <div class="tarjeta perfil">
+
+        <h2>Mi perfil</h2>
+
+        <div class="datos-perfil">
+
+            <div class="contenedor-foto">
+
+                <div id="avatarVisual" class="avatar-visual">
+                    👤
+                </div>
+
+                <label for="subirFoto" class="boton-foto">
+                    📷 Cambiar foto
+                </label>
+
+                <input
+                    type="file"
+                    id="subirFoto"
+                    accept="image/*"
+                    hidden
+                >
+
+            </div>
+
+            <div class="informacion-perfil">
+
+                <h2 id="nombrePerfil">Mi nombre</h2>
+
+                <p id="edadPerfil">Edad</p>
+
+                <p id="ubicacionPerfil">
+                    📍 Ciudad, México
+                </p>
+
+                <button class="azul" onclick="editarPerfil()">
+                    ✎ Editar perfil
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="habilidades">
+
+            <div class="caja-azul">
+                🎓
+                <h3>Mis habilidades</h3>
+                <p id="habilidadEnsenar">
+                    Mis conocimientos
+                </p>
+            </div>
+
+            <div class="caja-verde">
+                💡
+                <h3>Quiero aprender</h3>
+                <p id="habilidadAprender">
+                    Lo que quiero aprender
+                </p>
+            </div>
+
+        </div>
+
+        <div class="sobre">
+            <h3>💬 Sobre mí</h3>
+            <p>
+                Me encanta aprender cosas nuevas
+                y compartir mis conocimientos.
+            </p>
+        </div>
+
+        <div class="botones-perfil">
+            <button class="azul" onclick="mostrar('buscar')">
+                Buscar personas
+            </button>
+
+            <button class="verde" onclick="mostrar('conexiones')">
+                Mis conexiones
+            </button>
+
+            <button class="rojo" onclick="cerrarSesion()">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PANTALLA 4: BUSCAR PERSONAS -->
+<section id="buscar" class="pantalla">
+    <div class="tarjeta">
+        <h2>Buscar personas</h2>
+        <p>Encuentra personas para intercambiar habilidades.</p>
+
+        <input type="search" id="buscador"
+               placeholder="Buscar personas o habilidades..."
+               oninput="buscarPersonas()">
+
+        <div id="resultados" class="resultados"></div>
+    </div>
+</section>
+
+<!-- CONEXIONES -->
+<section id="conexiones" class="pantalla">
+    <div class="tarjeta">
+        <h2>Mis conexiones</h2>
+        <p>Personas con las que puedes compartir conocimientos.</p>
+        <div id="listaConexiones"></div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <span>InterHabi©2026</span>
+    <div>◎　◉　●</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
